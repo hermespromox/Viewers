@@ -1,6 +1,9 @@
 {
   "extensions": [
     {
+      "packageName": "@ohif/extension-ai-agent"
+    },
+    {
       "packageName": "@ohif/extension-default"
     },
     {

@@ -13,6 +13,13 @@
 
 # Dependencies
 **/node_modules/
+**/.venv/
+**/.pytest_cache/
+
+# Secrets must never enter a build context
+**/.env
+**/.env.*
+!**/.env.example
 
 # Root
 README.md

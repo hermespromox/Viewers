@@ -10,22 +10,16 @@ fi
 if [ -n "$APP_CONFIG" ]; then
   echo "$APP_CONFIG" > /usr/share/nginx/html${PUBLIC_URL}app-config.js
   echo "Using custom APP_CONFIG environment variable"
-else
-  echo "Not using custom APP_CONFIG"
-fi
 
-if [ -f /usr/share/nginx/html${PUBLIC_URL}app-config.js ]; then
   if [ -s /usr/share/nginx/html${PUBLIC_URL}app-config.js ]; then
-    echo "Detected non-empty app-config.js. Ensuring .gz file is updated..."
+    echo "Detected non-empty custom app-config.js. Ensuring .gz file is updated..."
     rm -f /usr/share/nginx/html${PUBLIC_URL}app-config.js.gz
     gzip /usr/share/nginx/html${PUBLIC_URL}app-config.js
     touch /usr/share/nginx/html${PUBLIC_URL}app-config.js
     echo "Compressed app-config.js to app-config.js.gz"
-  else
-    echo "app-config.js is empty. Skipping compression."
   fi
 else
-  echo "No app-config.js file found. Skipping compression."
+  echo "Not using custom APP_CONFIG; using the image's prebuilt configuration"
 fi
 
 

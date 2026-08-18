@@ -2,6 +2,11 @@
 
 window.config = {
   name: 'config/default.js',
+  // Same-origin reverse proxy configured by docker-compose.ai-agent.yml.
+  // The OpenRouter credential remains server-side and is never exposed here.
+  aiAgent: {
+    baseUrl: `${window.location.origin}/ai-api`,
+  },
   routerBasename: null,
   // whiteLabeling: {},
   extensions: [],

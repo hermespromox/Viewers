@@ -1,0 +1,65 @@
+services:
+  ai-agent-backend:
+    build:
+      context: ./ai-agent-backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./ai-agent-backend/.env
+    environment:
+      ENVIRONMENT: production
+      CORS_ORIGINS: http://localhost:3000
+    expose:
+      - "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  ohif-ai-viewer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_CONFIG: config/default.js
+        PUBLIC_URL: /
+    depends_on:
+      ai-agent-backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:8080"
+    environment:
+      PORT: "8080"
+      PUBLIC_URL: /
+    restart: unless-stopped
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+      - /etc/nginx/conf.d:size=1m,mode=0755,noexec,nosuid,nodev
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 128
+
+networks:
+  default:
+    name: ohif-ai-agent

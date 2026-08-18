@@ -35,6 +35,7 @@
   },
   "peerDependencies": {
     "@ohif/core": "3.11.1",
+    "@ohif/extension-ai-agent": "3.11.1",
     "@ohif/extension-cornerstone": "3.11.1",
     "@ohif/extension-cornerstone-dicom-rt": "3.11.1",
     "@ohif/extension-cornerstone-dicom-seg": "3.11.1",

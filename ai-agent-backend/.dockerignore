@@ -1,0 +1,22 @@
+# Credentials and local configuration must never enter the backend build context.
+.env
+.env.*
+!.env.example
+
+# Local Python environments and generated caches.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Tests and local tooling are not needed in the runtime image.
+tests/
+.git/
+.gitignore
+.DS_Store
